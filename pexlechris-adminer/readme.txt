@@ -4,9 +4,9 @@ Plugin Name: Database Manager - WP Adminer
 Author: Pexle Chris
 Author URI: https://www.pexlechris.dev
 Tags: Adminer, Database, sql, mysql, mariadb
-Version: 4.3.4.1
-Stable tag: 4.3.4.1
-Adminer version: 5.4.3
+Version: 4.3.6
+Stable tag: 4.3.6
+Adminer version: 6.3.3
 Requires at least: 4.7.0
 Tested up to: 7.2
 Requires PHP: 7.0
@@ -45,6 +45,10 @@ You can access the WP Adminer from the below positions:
 2. The new dropdown admin_bar items
 
 == Frequently Asked Questions ==
+
+= Imunify deletes `adminer.php`. How can I prevent this? =
+If Imunify removes `adminer.php`, add its path to the Ignore List in both Proactive Defense and Malware Scanner (Imunify UI > Malware Scanner > Ignore List). Only do this for the legitimate `adminer.php` file included with this plugin when the plugin was installed from the official WordPress.org Plugin Directory.
+
 
  = Is it safe? =
  Yes, because only administrators have access to WP Adminer. If a guest tries to access the WP Adminer URL, a 404 page will be shown up.
@@ -155,8 +159,20 @@ $dropdown_items = apply_filters('pexlechris_adminer_adminbar_dropdown_items', $d
 
 
 == Changelog ==
+= 4.3.6 =
+* [New]: New Adminer version 6.3.3! Updated from original [Adminer](https://www.adminer.org/en/).
+* [Enhancement]: Get user language in every load using cookie adminer_lang, instead of auto-login
+* [Removed]: Pexlechris_Adminer::get_wp_locale() method removed
+
+= 4.3.5 =
+* Tested up to: 7.2
+* [New]: New Adminer version 6.3.2! Updated from original [Adminer](https://www.adminer.org/en/).
+* [Enhancement]: Minor code fixes ([Avoid deprecated `each` function commit](https://github.com/vrana/adminer/commit/9f4a51819e99be6388b10dd852ef32d24bc47d51)) and keep compatibility with Adminer new version:
+* [Enhancement]: Add an `.htaccess` file to the directory containing `adminer.php` to block direct access, in combination with the existing PHP check for `ABSPATH`.
+* [Bug fix]: Fix minor PHP warning for PHP 8.1 and above.
+
 = 4.3.4.1 =
-* [Security] Version 4.3.3 was missing a security check. Only this version is affected. Please update to 4.3.4.1 immediately.
+* [Security]: Version 4.3.3 was missing a security check. Only this version is affected. Please update to the latest version immediately.
 
 = 4.3.3 =
 * Tested up to: 6.9.4
@@ -234,7 +250,7 @@ If you were using it to override styles and scripts, please use the `pexlechris_
   > If you're extending my class `Pexlechris_Adminer`, everything will continue to work fine!
   > However, if you’ve used `get_nonce()` to include custom JavaScript, you **must** update it to `Adminer\get_nonce()`.
     For more details, check the FAQ: “**How to add my own JS and/or CSS in Adminer head?**”
-* [New]: New Adminer version 5.1.1! Update from original [Adminer](https://www.adminer.org/en/).
+* [New]: New Adminer version 5.1.1! Updated from original [Adminer](https://www.adminer.org/en/).
   The previously used AdminerEVO fork is no longer maintained and has been discontinued. It has now been replaced with the default Adminer (v5.1.1).
 * [New]: New function `get_pexlechris_adminer_url()`. Can be filtered by new below hook:
 * [New]: New filter `pexlechris_adminer_url` that change the returned value of function `get_pexlechris_adminer_url()`.

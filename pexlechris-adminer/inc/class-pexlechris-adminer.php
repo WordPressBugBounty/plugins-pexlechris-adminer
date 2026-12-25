@@ -57,22 +57,6 @@ class Pexlechris_Adminer extends Adminer\Adminer
         $this->print_dark_mode_switcher();
 	}
 
-	public function get_wp_locale()
-	{
-		$wp_user_locale = get_user_locale();
-		$expl = explode('_', $wp_user_locale);
-		$adminer_locale = $expl[0];
-
-		/**
-		 * Filter the locale of Adminer UI.
-		 *
-		 * @since 3.1.0
-		 *
-		 * @param string $adminer_locale
-		 */
-		return apply_filters('pexlechris_adminer_locale', $adminer_locale);
-	}
-
 	public function print_dark_mode_switcher()
 	{
 		echo "<big style='position: fixed; bottom: .5em; right: .5em; cursor: pointer;'>☀</big>";
@@ -96,7 +80,7 @@ class Pexlechris_Adminer extends Adminer\Adminer
         if( !$sticky_links ){
             return;
         }
-        
+
         $sticky_links_html = array_map(function ($sticky_link) {
             $target = !empty($sticky_link['target']) ? ' target="' . esc_attr( $sticky_link['target'] ) . '"' : '';
             return '<a href="' . esc_url( $sticky_link['url'] ) . '"' . $target .'>' . esc_html( $sticky_link['label'] ) . '</a>';
@@ -220,18 +204,7 @@ class Pexlechris_Adminer extends Adminer\Adminer
                 if ( null === document.querySelector('.pexle_loginForm') ) return;
 
                 // Do following only in login screen
-
-                var wpLocale = '<?php echo $this->get_wp_locale(); ?>';
-
-                var langExists = !!document.querySelector( '#lang option[value="' + wpLocale + '"]' );
-                var selectElement = document.querySelector('#lang select');
-
-                if( langExists && selectElement.value != wpLocale ){
-                    selectElement.value = wpLocale;
-                    var event = new Event('change', { bubbles: true });
-                    selectElement.dispatchEvent(event);
-
-                }else if( document.querySelector('.error') && getCookie('pexlechris_adminer_login_tries', 0) >= 3 ) {
+                if( document.querySelector('.error') && getCookie('pexlechris_adminer_login_tries', 0) >= 3 ) {
                     document.querySelector('.pexle_loginForm').classList.add('pexle_hide_form');
 
                 }else{
@@ -301,7 +274,6 @@ class Pexlechris_Adminer extends Adminer\Adminer
             #breadcrumb > a:nth-child(2){
                 width: 17px;
                 display: inline-block;
-                margin-left: -14px;
                 color: transparent;
                 margin-right: -23px;
                 pointer-events: none;

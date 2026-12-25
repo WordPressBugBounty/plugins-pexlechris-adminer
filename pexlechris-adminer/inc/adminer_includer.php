@@ -23,11 +23,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( !function_exists('adminer_object') ) {
 
 	function adminer_object() {
-
         include_once PEXLECHRIS_ADMINER_DIR . '/inc/class-pexlechris-adminer.php';
 
 		return new Pexlechris_Adminer();
-
 	}
 
 }
@@ -44,57 +42,24 @@ function get_nonce(){
 	return \Adminer\get_nonce();
 }
 
-if( function_exists('get_magic_quotes_gpc') && get_magic_quotes_gpc() && !function_exists('each') ){
+
+function pexlechris_adminer_get_locale()
+{
+	$wp_user_locale = get_user_locale();
+	$expl = explode('_', $wp_user_locale);
+	$adminer_locale = $expl[0];
+
 	/**
-	 * Polyfill for the deprecated each() function (PHP <= 7.2).
-	 * Fully emulates pointer-based iteration behavior.
+	 * Filter the locale of Adminer UI.
 	 *
-	 * This polyfill is loaded only in environments where get_magic_quotes_gpc()
-	 * still exists and returns true, to preserve compatibility with old codebases
-	 * that rely on each() when magic quotes are enabled.
+	 * @since 3.1.0
 	 *
-	 * @param array $array
-	 * @return array|false
+	 * @param string $adminer_locale
 	 */
-	function each(array &$array)
-	{
-		static $pointers = [];
-
-		// Unique ID for this array instance
-		$id = spl_object_id((object) $array);
-
-		// Initialize pointer if not set
-		if (!isset($pointers[$id])) {
-			$pointers[$id] = 0;
-		}
-
-		// Get array keys
-		$keys = array_keys($array);
-
-		// Out of bounds → end of array
-		if (!isset($keys[$pointers[$id]])) {
-			return false;
-		}
-
-		// Read current key & value
-		$key   = $keys[$pointers[$id]];
-		$value = $array[$key];
-
-		// Move pointer forward
-		$pointers[$id]++;
-
-		// Return same structure as the original each()
-		// 100% compatible structure
-		return [
-			1       => $value,
-			'value' => $value,
-			0       => $key,
-			'key'   => $key
-		];
-	}
+	return apply_filters('pexlechris_adminer_locale', $adminer_locale);
 }
 
-
+$_COOKIE['adminer_lang'] = pexlechris_adminer_get_locale();
 
 ob_end_clean();
 if( defined('PEXLECHRIS_ADMINER_INCLUDE_FILE_ABSPATH') && file_exists( PEXLECHRIS_ADMINER_INCLUDE_FILE_ABSPATH ) ){
